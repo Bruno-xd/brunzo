@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frascos completos · Brünzo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bar">Envíos a todo el Perú · Envío gratis en pedidos desde S/ <span id="freeFrom"></span></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="index.html"><img class="logo-img" src="img/logo.png" alt="Brünzo" data-n="logo" data-x="png,svg,webp,jpg" data-i="0" data-fb="logo"></a>
+    <nav class="main" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#catalogo">Decants</a>
+      <a href="frascos.html" aria-current="page">Frascos completos</a>
+      <a href="index.html#combo">Arma tu combo</a>
+      <a href="index.html#faq">Preguntas</a>
+    </nav>
+    <div class="search"><input id="q" type="search" placeholder="Buscar perfumes" aria-label="Buscar perfumes" autocomplete="off"></div>
+    <button class="cart-btn" id="openCart" aria-label="Abrir carrito">Carrito <b id="count">0</b></button>
+    <div class="results" id="results" hidden aria-live="polite"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Perfumes por unidad</p>
+    <h1>Frascos completos</h1>
+    <p class="lead">Frascos cerrados, un precio por unidad. Elige tu familia y agrégalo al carrito. Si prefieres probar antes, mira los <a href="index.html#catalogo">decants</a>.</p>
+  </div>
+  <div class="chips" id="fchips" role="group" aria-label="Filtrar frascos por familia"></div>
+  <div class="grid" id="fgrid"></div>
+
+  <section class="promo-sec" aria-labelledby="h-back">
+    <div class="promo">
+      <div>
+        <p class="eyebrow">Para probar primero</p>
+        <h2 id="h-back">¿No sabes cuál elegir?</h2>
+        <p>Prueba cualquier fragancia en decants de 3, 5 o 10 ml, o arma un combo de tres.</p>
+        <a class="btn" href="index.html#catalogo">Ver decants</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div><strong>Brünzo</strong>Perfumes originales<br>Envíos a todo el Perú</div>
+    <div><strong>Tienda</strong><a href="index.html#catalogo">Decants</a><a href="frascos.html">Frascos completos</a><a href="index.html#combo">Arma tu combo</a><a href="index.html#faq">Preguntas</a></div>
+    <div><strong>Contacto</strong>WhatsApp: <span id="waShow"></span><br>Atención de lunes a sábado</div>
+  </div>
+</footer>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" hidden aria-label="Carrito">
+  <div class="d-head"><h2>Tu carrito</h2><button class="x" id="closeCart" aria-label="Cerrar carrito">×</button></div>
+  <div class="d-body" id="lines"></div>
+  <div class="d-foot">
+    <div class="ship"><span id="shipTxt"></span><div class="meter"><i id="meter"></i></div></div>
+    <div class="sub"><span>Subtotal</span><span class="price" id="subtotal">S/ 0.00</span></div>
+    <a class="btn primary" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <p class="note">Se abre WhatsApp con tu pedido listo. El envío y el pago se confirman por ahí.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="frascos.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+LISTA DE IMÁGENES - Brünzo
+Carpeta: img/  (junto a index.html). Nombres en minúscula, sin espacios ni tildes.
+Formatos aceptados: .jpg, .png, .webp, .jpeg (el logo también .svg).
+
+MEDIDAS RECOMENDADAS (píxeles, ancho x alto)
+logo            ancho libre x 100 de alto (ej. 400x100). PNG transparente. En la página se ve a 34 px de alto.
+favicon.png     128 x 128, cuadrado.
+hero            1000 x 880. Se ve a unos 500 x 440 y se recorta un poco en los bordes si la proporción es otra.
+promo-frascos   800 x 340, PNG con fondo transparente. Se ve a unos 400 x 170 sobre el bloque dorado.
+perfumes        1000 x 1000, CUADRADA, fondo blanco, JPG o WEBP de menos de 200 KB.
+                Se ve a unos 240 x 240 en el catalogo, 435 x 435 en el detalle y 44 x 44 en el buscador.
+                El buscador usa el mismo archivo del perfume; no necesitas otra imagen.
+Si una foto no es cuadrada no se recorta: se ve completa y sobran bordes blancos.
+
+== GENERALES ==
+logo            Logo del encabezado (altura de 34 px, fondo transparente si es posible)
+favicon.png     Ícono de la pestaña del navegador (cuadrado, 64x64 o más)
+hero            Imagen grande del inicio (opcional; si falta se dibujan frascos)
+promo-frascos   Imagen del bloque "Frascos completos" del inicio (opcional)
+
+== PERFUMES (una imagen por perfume; sirve para el decant y el frasco) ==
+
+-- ÁRABES --
+liquid-brun                             Liquid Brun
+vulcan-feu                              Vulcan Feu
+veneno                                  Veneno
+amber-empire                            Amber Empire
+safari-breeze                           Safari Breeze
+forbidden-fruit                         Forbidden fruit
+magnetiq                                Magnetiq
+odyssey-mandarin-sky                    Odyssey Mandarin Sky
+dunescape                               Dunescape
+lattafa-khamrah-clasico                 Lattafa Khamrah (Clásico)
+khamrah-qahwa                           Khamrah Qahwa
+odyssey-homme                           Odyssey Homme
+yara-tous-edp-women                     Yara Tous Edp Women
+hawas-ice-edp-men                       Hawas Ice Edp Men
+hawas-tropical-edp-men                  Hawas Tropical Edp Men
+hawas-malibu-rasasi                     Hawas Malibu Rasasi
+club-de-nuit-man-edt                    Club de Nuit Man EDT
+yara-edp                                Yara EDP
+asad-bourbon-edp-men                    Asad Bourbon Edp Men
+
+-- DISEÑADOR --
+sauvage-edp                             Sauvage EDP
+myslf-edp-yves-saint-laurent            MYSLF EDP Yves Saint Laurent
+stronger-with-you-intensely             Stronger With You Intensely
+acqua-di-gio-profondo-edp               Acqua di Giò Profondo EDP
+valentino-born-in-roma                  Valentino Born in Roma
+azzaro-the-most-wanted                  Azzaro The Most Wanted
+y-edp-yves-saint-laurent                Y EDP Yves Saint Laurent
+1-million-lucky                         1 Million Lucky
+1-million-elixir                        1 Million Elixir
+versace-eros                            Versace Eros
+moschino-toy-boy                        Moschino Toy Boy
+jpg-le-male-le-parfum                   JPG Le Male Le Parfum
+jpg-ultra-male                          JPG Ultra Male
+jpg-le-beau-le-parfum                   JPG Le Beau Le Parfum
+versace-dylan-blue                      Versace Dylan Blue
+
+-- NICHO --
+erba-pura                               Erba Pura
+
+-- DAMAS --
+tester-flower                           Tester Flower
