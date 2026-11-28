@@ -49,17 +49,21 @@ acqua-di-gio-profondo-edp               Acqua di Giò Profondo EDP
 valentino-born-in-roma                  Valentino Born in Roma
 azzaro-the-most-wanted                  Azzaro The Most Wanted
 y-edp-yves-saint-laurent                Y EDP Yves Saint Laurent
-1-million-lucky                         1 Million Lucky
-1-million-elixir                        1 Million Elixir
+one-million-lucky                       One Million Lucky
+one-million-elixir                      One Million Elixir
+million-gold-elixir                     Million Gold Elixir
 versace-eros                            Versace Eros
 moschino-toy-boy                        Moschino Toy Boy
 jpg-le-male-le-parfum                   JPG Le Male Le Parfum
 jpg-ultra-male                          JPG Ultra Male
 jpg-le-beau-le-parfum                   JPG Le Beau Le Parfum
-versace-dylan-blue                      Versace Dylan Blue
+versace-eros-energy                     Versace Eros Energy
 
 -- NICHO --
 erba-pura                               Erba Pura
+imagination-louis-vuitton               Imagination Louis Vuitton
+althair-parfums-de-marly                Althaïr Parfums de Marly
+percival-parfums-de-marly               Percival Parfums de Marly
 
 -- DAMAS --
 tester-flower                           Tester Flower
