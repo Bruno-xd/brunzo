@@ -31,9 +31,31 @@
   <div class="page-head">
     <p class="eyebrow">Perfumes por unidad</p>
     <h1>Frascos completos</h1>
-    <p class="lead">Frascos cerrados, un precio por unidad. Elige tu familia y agrégalo al carrito. Si prefieres probar antes, mira los <a href="index.html#catalogo">decants</a>.</p>
+    <p class="lead">Frascos cerrados, un precio por unidad. Si uno está agotado, puedes pedirlo en reserva y lo traemos a pedido. Si prefieres probar antes, mira los <a href="index.html#catalogo">decants</a>.</p>
   </div>
   <div class="chips" id="fchips" role="group" aria-label="Filtrar frascos por familia"></div>
+  <div class="toolbar" role="group" aria-label="Filtros y orden">
+    <label class="fld" for="fAvail"><span>Disponibilidad</span><select id="fAvail"></select></label>
+    <div class="fld" role="group" aria-labelledby="priceLbl">
+      <span id="priceLbl">Precio (S/)</span>
+      <div class="range">
+        <input id="fMin" type="number" inputmode="numeric" min="0" step="1" placeholder="Desde" aria-label="Precio desde">
+        <i aria-hidden="true">–</i>
+        <input id="fMax" type="number" inputmode="numeric" min="0" step="1" placeholder="Hasta" aria-label="Precio hasta">
+      </div>
+    </div>
+    <label class="fld" for="fSort"><span>Ordenar por</span>
+      <select id="fSort">
+        <option value="relevance">Más relevantes</option>
+        <option value="sales">Más vendidos</option>
+        <option value="name">Nombre: A a Z</option>
+        <option value="name-desc">Nombre: Z a A</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+      </select>
+    </label>
+  </div>
+  <div class="tb-foot"><p id="fCount" aria-live="polite"></p><p class="hint" id="fHint" hidden>El precio "desde" es mayor que "hasta". Corrige el rango para filtrar.</p><button class="linklike" id="fClear" hidden>Limpiar filtros</button></div>
   <div class="grid" id="fgrid"></div>
 
   <section class="promo-sec" aria-labelledby="h-back">

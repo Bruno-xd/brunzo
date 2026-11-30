@@ -21,49 +21,100 @@ promo-frascos   Imagen del bloque "Frascos completos" del inicio (opcional)
 == PERFUMES (una imagen por perfume; sirve para el decant y el frasco) ==
 
 -- ÁRABES --
-liquid-brun                             Liquid Brun
-vulcan-feu                              Vulcan Feu
-veneno                                  Veneno
-amber-empire                            Amber Empire
-safari-breeze                           Safari Breeze
-forbidden-fruit                         Forbidden fruit
-magnetiq                                Magnetiq
-odyssey-mandarin-sky                    Odyssey Mandarin Sky
-dunescape                               Dunescape
-lattafa-khamrah-clasico                 Lattafa Khamrah (Clásico)
-khamrah-qahwa                           Khamrah Qahwa
-odyssey-homme                           Odyssey Homme
-yara-tous-edp-women                     Yara Tous Edp Women
-hawas-ice-edp-men                       Hawas Ice Edp Men
-hawas-tropical-edp-men                  Hawas Tropical Edp Men
-hawas-malibu-rasasi                     Hawas Malibu Rasasi
-club-de-nuit-man-edt                    Club de Nuit Man EDT
-yara-edp                                Yara EDP
-asad-bourbon-edp-men                    Asad Bourbon Edp Men
+liquid-brun                                 Liquid Brun
+vulcan-feu                                  Vulcan Feu
+veneno                                      Veneno
+amber-empire                                Amber Empire
+safari-breeze                               Safari Breeze
+forbidden-fruit                             Forbidden fruit
+magnetiq                                    Magnetiq
+odyssey-mandarin-sky                        Odyssey Mandarin Sky
+dunescape                                   Dunescape
+lattafa-khamrah-clasico                     Lattafa Khamrah (Clásico)
+khamrah-qahwa                               Khamrah Qahwa
+odyssey-homme                               Odyssey Homme
+yara-tous-edp-women                         Yara Tous Edp Women
+hawas-ice-edp-men                           Hawas Ice Edp Men
+hawas-tropical-edp-men                      Hawas Tropical Edp Men
+hawas-malibu-rasasi                         Hawas Malibu Rasasi
+club-de-nuit-man-edt                        Club de Nuit Man EDT
+yara-edp                                    Yara EDP
+asad-bourbon-edp-men                        Asad Bourbon Edp Men
+asad-negro-men                              Asad Negro Men
+jean-lowe-inmortal                          Jean Lowe Inmortal
+9-pm-afnan                                  9 PM Afnan
+odisea-aqua-edp                             Odisea Aqua EDP
+tag-him-uomo-rosso                          Tag Him Uomo Rosso
+club-de-nuit-blue-iconic                    Club de Nuit Blue Iconic
+club-de-nuit-intense-parfum                 Club De Nuit Intense Parfum
+arabian-sky-edp                             Arabian Sky EDP
+his-confesion-edp                           His Confesion EDP
 
 -- DISEÑADOR --
-sauvage-edp                             Sauvage EDP
-myslf-edp-yves-saint-laurent            MYSLF EDP Yves Saint Laurent
-stronger-with-you-intensely             Stronger With You Intensely
-acqua-di-gio-profondo-edp               Acqua di Giò Profondo EDP
-valentino-born-in-roma                  Valentino Born in Roma
-azzaro-the-most-wanted                  Azzaro The Most Wanted
-y-edp-yves-saint-laurent                Y EDP Yves Saint Laurent
-one-million-lucky                       One Million Lucky
-one-million-elixir                      One Million Elixir
-million-gold-elixir                     Million Gold Elixir
-versace-eros                            Versace Eros
-moschino-toy-boy                        Moschino Toy Boy
-jpg-le-male-le-parfum                   JPG Le Male Le Parfum
-jpg-ultra-male                          JPG Ultra Male
-jpg-le-beau-le-parfum                   JPG Le Beau Le Parfum
-versace-eros-energy                     Versace Eros Energy
+sauvage-dior-edp                            Sauvage Dior EDP
+myslf-edp-yves-saint-laurent                MYSLF EDP Yves Saint Laurent
+acqua-di-gio-profondo-edp                   Acqua di Giò Profondo EDP
+acqua-di-gio-parfum                         Acqua di Gio Parfum
+valentino-born-in-roma                      Valentino Born in Roma
+azzaro-the-most-wanted                      Azzaro The Most Wanted
+y-edp-yves-saint-laurent                    Y EDP Yves Saint Laurent
+one-million-lucky                           One Million Lucky
+one-million-gold-elixir                     One Million Gold Elixir
+one-million-elixir-intense-edp              One Million Elixir Intense EDP
+million-gold-elixir                         Million Gold Elixir
+moschino-toy-boy-edp                        Moschino Toy Boy EDP
+jpg-le-male-le-parfum-200ml                 JPG Le Male Le Parfum 200ml
+jpg-le-beau-narcisse                        JPG Le Beau Narcisse
+jpg-ultra-male                              JPG Ultra Male
+jpg-le-beau-le-parfum                       JPG Le Beau Le Parfum
+jpg-le-male-elixir                          JPG Le Male Elixir
+jpg-le-beau-paradise-garden-edp             JPG Le Beau Paradise Garden EDP
+versace-eros-energy                         Versace Eros Energy
+versace-eros-edp                            Versace Eros EDP
+versace-eros-flame                          Versace Eros Flame
+versace-dylan-blue-edt                      Versace Dylan Blue EDT
+kenzo-flower-edp                            Kenzo Flower EDP
+gucci-bloom-edp                             Gucci Bloom EDP
+invictus-victory-elixir                     Invictus Victory Elixir
+invictus-victory-absolu-parfum              Invictus Victory Absolu Parfum
+azzaro-the-most-wanted-intense-edp          Azzaro The Most Wanted Intense EDP
+azzaro-forever-wanted                       Azzaro Forever Wanted
+bleu-de-chanel-edp                          Bleu de Chanel EDP
+prada-paradigme-edp                         Prada Paradigme EDP
+dolce-gabbana-the-one-edp                   Dolce & Gabbana The One EDP
+dolce-gabbana-k-eau-de-parfum               Dolce&Gabbana K Eau de Parfum
+absolu-parfum-intense-edp                   Absolu Parfum Intense EDP
+stronger-with-you-absolutely-edp            Stronger With You Absolutely EDP
+stronger-with-you-powerfully-edp            Stronger With You Powerfully EDP
+stronger-with-you-intensely                 Stronger With You Intensely
+bad-boy-cobalt-elixir-edp                   Bad Boy Cobalt Elixir EDP
+bad-boy-extreme-edp                         Bad Boy Extreme EDP
+bad-boy-elixir-edp                          Bad Boy Elixir EDP
+gucci-guilty-absolu-de-parfum               Gucci Guilty Absolu de Parfum
+scandal-le-parfum-edp                       Scandal Le Parfum EDP
+scandal-elixir                              Scandal Elixir
+scandal-absolu-parfum                       Scandal Absolu Parfum
+polo-67-edp                                 Polo 67 EDP
+212-vip-black-edp                           212 Vip Black EDP
+phantom-parfum                              Phantom Parfum
 
 -- NICHO --
-erba-pura                               Erba Pura
-imagination-louis-vuitton               Imagination Louis Vuitton
-althair-parfums-de-marly                Althaïr Parfums de Marly
-percival-parfums-de-marly               Percival Parfums de Marly
+erba-pura-edp                               Erba Pura EDP
+althair-parfums-de-marly                    Althaïr Parfums de Marly
+percival-parfums-de-marly                   Percival Parfums de Marly
+haltane-parfums-de-marly                    Haltane Parfums de Marly
+tom-ford-ombre-leather-blanco               Tom Ford Ombre Leather (blanco)
+naxos-edp                                   Naxos EDP
+torino21-edp                                Torino21 EDP
+arabians-tonka-edp                          Arabians Tonka EDP
+sospiro-vibrato-edp                         Sospiro Vibrato EDP
+summer-hammer-extrait-de-parfum             Summer Hammer Extrait de Parfum
+
+-- EXCLUSIVOS --
+louis-vuitton-imagination                   Louis Vuitton Imagination
+louis-vuitton-pacific-chill                 Louis Vuitton Pacific Chill
+creed-aventus-edp                           Creed Aventus EDP
+sauvage-dior-extrait                        Sauvage Dior Extrait
 
 -- DAMAS --
-tester-flower                           Tester Flower
+tester-flower                               Tester Flower

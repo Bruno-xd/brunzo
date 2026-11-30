@@ -4,12 +4,21 @@ const CATS = [
   { id: "arabes", name: "Árabes", desc: "Oud, ámbar y especias", h: 38 },
   { id: "disenador", name: "Diseñador", desc: "Clásicos de uso diario", h: 200 },
   { id: "nicho", name: "Nicho", desc: "Casas pequeñas, perfiles únicos", h: 350 },
+  { id: "exclusivos", name: "Exclusivos", desc: "Ediciones de lujo y casas de culto", h: 45 },
   { id: "damas", name: "Damas", desc: "Florales, dulces y frescos", h: 320 }
 ];
 
 const $ = (s) => document.querySelector(s);
 const money = (n) => "S/ " + n.toFixed(2);
 const catName = (id) => (CATS.find((c) => c.id === id) || {}).name || "";
+
+/* Existencias. qty es interno (data.js) y el cliente no lo ve:
+   decant en existencia con qty 1 o más; frasco completo con qty 2 o más (la última unidad se usa para decants) */
+const qtyOf = (p) => (p.qty === undefined ? 99 : p.qty);
+const decantInStock = (p) => qtyOf(p) >= 1;
+const bottleInStock = (f) => { const p = PRODUCTS.find((x) => x.name === f.name); return (p ? qtyOf(p) : qtyOf(f)) >= 2; };
+const waUrl = (msg) => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+const stockTag = (inStock) => `<span class="stock ${inStock ? "in" : "out"}">${inStock ? "En existencia" : "Agotado"}</span>`;
 
 /* El carrito se guarda en el navegador y se comparte entre páginas */
 let cart = [];
@@ -104,21 +113,21 @@ document.querySelectorAll("img[data-n]").forEach((im) => { if (im.complete && im
 
 /* Buscador: decants y frascos, por nombre, notas o familia */
 const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-/* Un resultado por perfume: si existe en decant y en frasco, se muestra una sola vez */
+/* Una fila por perfume, con enlace a su página de decant y a la de frasco completo */
 function searchItems() {
   const byName = new Map();
   PRODUCTS.forEach((p) => byName.set(p.name, { dec: p, full: null }));
   FULL.forEach((p) => { const e = byName.get(p.name); if (e) e.full = p; else byName.set(p.name, { dec: null, full: p }); });
   return [...byName.values()].map(({ dec, full }) => {
     const base = dec || full;
-    const parts = [];
-    if (dec) parts.push("Decant desde " + money(dec.p3));
-    if (full) parts.push("Frasco " + full.ml + " ml " + money(full.price));
     const extra = [].concat(...["top", "heart", "base", "flat"].map((k) => base[k] || (dec && dec[k]) || (full && full[k]) || []));
     return {
-      id: dec ? "d-" + dec.id : "f-" + full.id,
-      url: "perfume.html?id=" + (dec ? "d-" + dec.id : "f-" + full.id),
-      name: base.name, cat: base.cat, h: base.h, meta: parts.join(" · "), thumb: thumbImg(base),
+      name: base.name, cat: base.cat, h: base.h, thumb: thumbImg(base),
+      decUrl: dec ? "perfume.html?id=d-" + dec.id : null,
+      fullUrl: full ? "perfume.html?id=f-" + full.id : null,
+      decLabel: dec ? (decantInStock(dec) ? "Decant · desde " + money(dec.p3) : "Decant · Agotado") : null,
+      fullLabel: full ? (bottleInStock(full) ? "Frasco · " + money(full.price) : "Frasco · Pedir reserva") : null,
+      decOff: dec ? !decantInStock(dec) : false, fullOff: full ? !bottleInStock(full) : false,
       hay: [base.name, base.notes, catName(base.cat), dec ? "decant" : "", full ? "frasco" : "", extra.join(" ")].join(" ")
     };
   });
@@ -137,9 +146,13 @@ function renderResults() {
   if (list === null) { box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
   box.innerHTML = list.length ? list.slice(0, 8).map((it) => `
-    <a class="res" href="${it.url}" style="--h:${it.h}">
-      ${it.thumb}<span><strong>${it.name}</strong><small>${catName(it.cat)} · ${it.meta}</small></span>
-    </a>`).join("") + (list.length > 8 ? `<p class="res-more">Hay ${list.length - 8} resultados más. Afina tu búsqueda.</p>` : "")
+    <div class="res-item" style="--h:${it.h}">
+      <a class="res" href="${it.decUrl || it.fullUrl}">${it.thumb}<span><strong>${it.name}</strong><small>${catName(it.cat)}</small></span></a>
+      <div class="res-links">
+        ${it.decUrl ? `<a class="pill${it.decOff ? " off" : ""}" href="${it.decUrl}">${it.decLabel}</a>` : ""}
+        ${it.fullUrl ? `<a class="pill${it.fullOff ? " off" : ""}" href="${it.fullUrl}">${it.fullLabel}</a>` : ""}
+      </div>
+    </div>`).join("") + (list.length > 8 ? `<p class="res-more">Hay ${list.length - 8} resultados más. Afina tu búsqueda.</p>` : "")
     : `<p class="res-none">No encontramos "${q.replace(/</g, "&lt;")}". Prueba con otra nota, como vainilla u oud, o con una familia.</p>`;
 }
 function closeResults() { $("#results").hidden = true; }
@@ -156,7 +169,7 @@ $("#q").addEventListener("keydown", (e) => {
   if (e.key === "Enter") { const first = $("#results a.res"); if (first) first.click(); }
 });
 document.addEventListener("click", (e) => {
-  const r = e.target.closest("a.res");
+  const r = e.target.closest("a.res, a.pill");
   if (r) {
     $("#q").value = ""; closeResults();
     return;
