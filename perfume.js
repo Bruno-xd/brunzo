@@ -44,7 +44,7 @@ function render() {
       </div>
       <a class="add ask" href="${waUrl("Hola, quiero saber cuándo habrá decant de " + dec.name)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
     </div>`;
-    if (other) cross = `<a class="cross" href="perfume.html?id=f-${other.id}"><span><strong>¿Prefieres el frasco completo?</strong><small>Frasco de ${other.ml} ml · ${bottleInStock(other) ? money(other.price) : "disponible en reserva"}</small></span><i aria-hidden="true">›</i></a>`;
+    if (other) cross = `<a class="cross" href="perfume.html?id=f-${other.id}"><span><strong>¿Prefieres el frasco completo?</strong><small>Frasco de ${other.ml} ml · ${bottleInStock(other) ? money(other.price) : "agotado"}</small></span><i aria-hidden="true">›</i></a>`;
   } else {
     status = bottleInStock(full);
     buy = status ? `
@@ -54,7 +54,7 @@ function render() {
       <button class="add" id="addFull">Agregar frasco</button>
     </div>` : `
     <div class="buy">
-      <div class="buy-h"><strong>Frasco completo</strong><span>Frasco de ${full.ml} ml · ${money(full.price)}</span></div>
+      <div class="buy-h"><strong>Frasco completo</strong><span>Frasco de ${full.ml} ml · Agotado</span></div>
       <p class="reserve-note">Este frasco no está en existencia. Pídelo en reserva: nos escribes y lo traemos a pedido.</p>
       <a class="add" href="${waUrl("Hola, me gustaría reservar el frasco completo de " + full.name + " (" + full.ml + " ml) para que lo traigan a pedido.")}" target="_blank" rel="noopener">Pedir reserva</a>
     </div>`;

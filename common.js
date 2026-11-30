@@ -126,7 +126,7 @@ function searchItems() {
       decUrl: dec ? "perfume.html?id=d-" + dec.id : null,
       fullUrl: full ? "perfume.html?id=f-" + full.id : null,
       decLabel: dec ? (decantInStock(dec) ? "Decant · desde " + money(dec.p3) : "Decant · Agotado") : null,
-      fullLabel: full ? (bottleInStock(full) ? "Frasco · " + money(full.price) : "Frasco · Pedir reserva") : null,
+      fullLabel: full ? (bottleInStock(full) ? "Frasco · " + money(full.price) : "Frasco · Agotado") : null,
       decOff: dec ? !decantInStock(dec) : false, fullOff: full ? !bottleInStock(full) : false,
       hay: [base.name, base.notes, catName(base.cat), dec ? "decant" : "", full ? "frasco" : "", extra.join(" ")].join(" ")
     };

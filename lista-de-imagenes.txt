@@ -43,7 +43,7 @@ asad-bourbon-edp-men                        Asad Bourbon Edp Men
 asad-negro-men                              Asad Negro Men
 jean-lowe-inmortal                          Jean Lowe Inmortal
 9-pm-afnan                                  9 PM Afnan
-odisea-aqua-edp                             Odisea Aqua EDP
+odyssey-aqua-edp                            Odyssey Aqua EDP
 tag-him-uomo-rosso                          Tag Him Uomo Rosso
 club-de-nuit-blue-iconic                    Club de Nuit Blue Iconic
 club-de-nuit-intense-parfum                 Club De Nuit Intense Parfum
@@ -61,7 +61,6 @@ y-edp-yves-saint-laurent                    Y EDP Yves Saint Laurent
 one-million-lucky                           One Million Lucky
 one-million-gold-elixir                     One Million Gold Elixir
 one-million-elixir-intense-edp              One Million Elixir Intense EDP
-million-gold-elixir                         Million Gold Elixir
 moschino-toy-boy-edp                        Moschino Toy Boy EDP
 jpg-le-male-le-parfum-200ml                 JPG Le Male Le Parfum 200ml
 jpg-le-beau-narcisse                        JPG Le Beau Narcisse
@@ -117,4 +116,4 @@ creed-aventus-edp                           Creed Aventus EDP
 sauvage-dior-extrait                        Sauvage Dior Extrait
 
 -- DAMAS --
-tester-flower                               Tester Flower
+(Kenzo Flower EDP usa la misma imagen: kenzo-flower-edp)

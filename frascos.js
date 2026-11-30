@@ -17,8 +17,8 @@ function sorted(list) {
     sales: (a, b) => ((b.sales || 0) - (a.sales || 0)) || byRel(a, b),
     name: (a, b) => cmpName(a, b),
     "name-desc": (a, b) => cmpName(b, a),
-    "price-asc": (a, b) => (a.price - b.price) || cmpName(a, b),
-    "price-desc": (a, b) => (b.price - a.price) || cmpName(a, b)
+    "price-asc": (a, b) => (inStock(b) - inStock(a)) || (a.price - b.price) || cmpName(a, b),
+    "price-desc": (a, b) => (inStock(b) - inStock(a)) || (b.price - a.price) || cmpName(a, b)
   };
   return out.sort(sorters[st.sort] || sorters.relevance);
 }
@@ -31,7 +31,7 @@ function renderFull() {
 
   /* los contadores de disponibilidad respetan la familia y el precio elegidos */
   const bad = rangeInvalid();
-  const base = FULL.filter((p) => (st.fam === "all" || p.cat === st.fam) && (bad || ((st.min === null || p.price >= st.min) && (st.max === null || p.price <= st.max))));
+  const base = FULL.filter((p) => (st.fam === "all" || p.cat === st.fam) && (bad || (st.min === null && st.max === null) || (inStock(p) && (st.min === null || p.price >= st.min) && (st.max === null || p.price <= st.max))));
   const nIn = base.filter(inStock).length, nOut = base.length - nIn;
   $("#fAvail").innerHTML = `<option value="all">Todos (${base.length})</option><option value="in">En existencia (${nIn})</option><option value="out">Agotado (${nOut})</option>`;
   $("#fAvail").value = st.avail;
@@ -55,7 +55,7 @@ function renderFull() {
       <h3><a href="perfume.html?id=f-${p.id}">${p.name}</a></h3>
       ${notes ? `<p class="notes">${notes}</p>` : ""}
       <a class="more" href="perfume.html?id=f-${p.id}">Ver detalle</a>
-      <div class="fmeta"><span class="vol">${p.ml} ml</span><span class="fprice">${money(p.price)}</span></div>
+      <div class="fmeta"><span class="vol">${p.ml} ml</span>${out ? "" : `<span class="fprice">${money(p.price)}</span>`}</div>
       ${out ? `<a class="add reserve" href="${reserve}" target="_blank" rel="noopener">Pedir reserva</a>` : `<button class="add" data-fadd="${p.id}">Agregar frasco</button>`}
     </article>`;
   }).join("") : `<div class="empty">No hay frascos con estos filtros.<br><button class="linklike" data-fclear>Limpiar filtros</button></div>`;
@@ -83,7 +83,7 @@ $("#fSort").addEventListener("change", (e) => { st.sort = e.target.value; render
 $("#fMin").addEventListener("input", (e) => { st.min = num(e.target.value); renderFull(); });
 $("#fMax").addEventListener("input", (e) => { st.max = num(e.target.value); renderFull(); });
 
-const prices = FULL.map((p) => p.price);
+const prices = FULL.filter(inStock).map((p) => p.price);
 $("#fMin").placeholder = "Desde " + Math.min(...prices);
 $("#fMax").placeholder = "Hasta " + Math.max(...prices);
 
