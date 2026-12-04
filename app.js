@@ -18,7 +18,7 @@ function renderStatic() {
 
 function renderGrid() {
   /* los contadores respetan la familia elegida */
-  const base = PRODUCTS.filter((p) => filter === "all" || p.cat === filter);
+  const base = PRODUCTS.filter((p) => filter === "all" || inCat(p, filter));
   const nIn = base.filter(decantInStock).length, nOut = base.length - nIn;
   $("#dAvail").innerHTML = `<option value="all">Todos (${base.length})</option><option value="in">En existencia (${nIn})</option><option value="out">Agotado (${nOut})</option>`;
   $("#dAvail").value = avail;
@@ -31,7 +31,7 @@ function renderGrid() {
     return `
     <article class="card${out ? " out" : ""}" id="d-${p.id}" data-id="${p.id}" data-size="5" style="--h:${p.h}">
       <a class="art" href="perfume.html?id=d-${p.id}" aria-label="Ver detalle de ${p.name}">${productImg(p)}</a>
-      <div class="cat-row"><span class="cat-l">${catName(p.cat)}</span>${stockTag(!out)}</div>
+      <div class="cat-row"><span class="cat-l">${catLabel(p)}</span>${stockTag(!out)}</div>
       <h3><a href="perfume.html?id=d-${p.id}">${p.name}</a></h3>
       ${p.notes ? `<p class="notes">${p.notes}</p>` : ""}
       <a class="more" href="perfume.html?id=d-${p.id}">Ver detalle</a>

@@ -11,6 +11,9 @@ const CATS = [
 const $ = (s) => document.querySelector(s);
 const money = (n) => "S/ " + n.toFixed(2);
 const catName = (id) => (CATS.find((c) => c.id === id) || {}).name || "";
+const catsOf = (p) => p.cats || [p.cat];
+const inCat = (p, id) => catsOf(p).includes(id);
+const catLabel = (p) => catsOf(p).map(catName).join(" · ");
 
 /* Existencias. qty es interno (data.js) y el cliente no lo ve:
    decant en existencia con qty 1 o más; frasco completo con qty 2 o más (la última unidad se usa para decants) */
@@ -122,13 +125,13 @@ function searchItems() {
     const base = dec || full;
     const extra = [].concat(...["top", "heart", "base", "flat"].map((k) => base[k] || (dec && dec[k]) || (full && full[k]) || []));
     return {
-      name: base.name, cat: base.cat, h: base.h, thumb: thumbImg(base),
+      name: base.name, cat: base.cat, label: catLabel(base), h: base.h, thumb: thumbImg(base),
       decUrl: dec ? "perfume.html?id=d-" + dec.id : null,
       fullUrl: full ? "perfume.html?id=f-" + full.id : null,
       decLabel: dec ? (decantInStock(dec) ? "Decant · desde " + money(dec.p3) : "Decant · Agotado") : null,
       fullLabel: full ? (bottleInStock(full) ? "Frasco · " + money(full.price) : "Frasco · Agotado") : null,
       decOff: dec ? !decantInStock(dec) : false, fullOff: full ? !bottleInStock(full) : false,
-      hay: [base.name, base.notes, catName(base.cat), dec ? "decant" : "", full ? "frasco" : "", extra.join(" ")].join(" ")
+      hay: [base.name, base.notes, catLabel(base), dec ? "decant" : "", full ? "frasco" : "", extra.join(" ")].join(" ")
     };
   });
 }
@@ -147,7 +150,7 @@ function renderResults() {
   box.hidden = false;
   box.innerHTML = list.length ? list.slice(0, 8).map((it) => `
     <div class="res-item" style="--h:${it.h}">
-      <a class="res" href="${it.decUrl || it.fullUrl}">${it.thumb}<span><strong>${it.name}</strong><small>${catName(it.cat)}</small></span></a>
+      <a class="res" href="${it.decUrl || it.fullUrl}">${it.thumb}<span><strong>${it.name}</strong><small>${it.label}</small></span></a>
       <div class="res-links">
         ${it.decUrl ? `<a class="pill${it.decOff ? " off" : ""}" href="${it.decUrl}">${it.decLabel}</a>` : ""}
         ${it.fullUrl ? `<a class="pill${it.fullOff ? " off" : ""}" href="${it.fullUrl}">${it.fullLabel}</a>` : ""}

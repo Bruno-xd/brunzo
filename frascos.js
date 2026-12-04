@@ -31,7 +31,7 @@ function renderFull() {
 
   /* los contadores de disponibilidad respetan la familia y el precio elegidos */
   const bad = rangeInvalid();
-  const base = FULL.filter((p) => (st.fam === "all" || p.cat === st.fam) && (bad || (st.min === null && st.max === null) || (inStock(p) && (st.min === null || p.price >= st.min) && (st.max === null || p.price <= st.max))));
+  const base = FULL.filter((p) => (st.fam === "all" || inCat(p, st.fam)) && (bad || (st.min === null && st.max === null) || (inStock(p) && (st.min === null || p.price >= st.min) && (st.max === null || p.price <= st.max))));
   const nIn = base.filter(inStock).length, nOut = base.length - nIn;
   $("#fAvail").innerHTML = `<option value="all">Todos (${base.length})</option><option value="in">En existencia (${nIn})</option><option value="out">Agotado (${nOut})</option>`;
   $("#fAvail").value = st.avail;
@@ -51,7 +51,7 @@ function renderFull() {
     return `
     <article class="card${out ? " out" : ""}" id="f-${p.id}" style="--h:${p.h}">
       <a class="art" href="perfume.html?id=f-${p.id}" aria-label="Ver detalle de ${p.name}">${productImg(p)}</a>
-      <div class="cat-row"><span class="cat-l">${catName(p.cat)}</span>${stockTag(!out)}</div>
+      <div class="cat-row"><span class="cat-l">${catLabel(p)}</span>${stockTag(!out)}</div>
       <h3><a href="perfume.html?id=f-${p.id}">${p.name}</a></h3>
       ${notes ? `<p class="notes">${notes}</p>` : ""}
       <a class="more" href="perfume.html?id=f-${p.id}">Ver detalle</a>

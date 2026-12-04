@@ -82,7 +82,6 @@ bleu-de-chanel-edp                          Bleu de Chanel EDP
 prada-paradigme-edp                         Prada Paradigme EDP
 dolce-gabbana-the-one-edp                   Dolce & Gabbana The One EDP
 dolce-gabbana-k-eau-de-parfum               Dolce&Gabbana K Eau de Parfum
-absolu-parfum-intense-edp                   Absolu Parfum Intense EDP
 stronger-with-you-absolutely-edp            Stronger With You Absolutely EDP
 stronger-with-you-powerfully-edp            Stronger With You Powerfully EDP
 stronger-with-you-intensely                 Stronger With You Intensely

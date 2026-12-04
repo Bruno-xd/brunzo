@@ -76,7 +76,7 @@ function render() {
   const hasInfo = pick("desc") || flat.length || top.length || heart.length || bas.length || occ.length || facts.length;
   const pending = hasInfo ? "" : `<section class="d-sec pending"><h2>Ficha en preparación</h2><p>Estamos preparando la descripción, las notas y las ocasiones de uso de este perfume. Si quieres saber más antes de comprar, escríbenos por WhatsApp y te asesoramos.</p><a class="btn ghost" id="waAsk" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a></section>`;
 
-  const others = isDec ? PRODUCTS.filter((x) => x.cat === base.cat && x.name !== base.name && decantInStock(x)).slice(0, 4) : FULL.filter((x) => x.cat === base.cat && x.name !== base.name && bottleInStock(x)).slice(0, 4);
+  const others = isDec ? PRODUCTS.filter((x) => inCat(x, base.cat) && x.name !== base.name && decantInStock(x)).slice(0, 4) : FULL.filter((x) => inCat(x, base.cat) && x.name !== base.name && bottleInStock(x)).slice(0, 4);
   const related = others.length ? `<section class="d-sec"><h2>Más de ${esc(catName(base.cat))}</h2><div class="rel">${others.map((x) => `<a class="rel-card" href="perfume.html?id=${isDec ? "d" : "f"}-${x.id}" style="--h:${x.h}"><i></i><span><strong>${esc(x.name)}</strong><small>${isDec ? "desde " + money(x.p3) : money(x.price)}</small></span></a>`).join("")}</div></section>` : "";
 
 
@@ -84,7 +84,7 @@ function render() {
     <div class="d-top">
       <div class="d-art" style="--h:${base.h}">${productImg(base)}</div>
       <div class="d-info">
-        <div class="cat-row"><span class="cat-l">${esc(catName(base.cat))} · ${isDec ? "Decant" : "Frasco completo"}</span>${stockTag(status)}</div>
+        <div class="cat-row"><span class="cat-l">${esc(catLabel(base))} · ${isDec ? "Decant" : "Frasco completo"}</span>${stockTag(status)}</div>
         <h1>${esc(base.name)}</h1>
         <p class="d-desc">${esc(pick("desc") || "Familia " + (cat.name || "") + (cat.desc ? ". " + cat.desc + "." : ""))}</p>
         <div class="buys">${buy}</div>
