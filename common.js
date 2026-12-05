@@ -1,5 +1,5 @@
 /* Compartido por todas las páginas. Edita aquí los datos del negocio */
-const CONFIG = { brand: "Brünzo", whatsapp: "51991070396", freeFrom: 150, comboCount: 3 };
+const CONFIG = { brand: "Brünzo", whatsapp: "51997835443", freeFrom: 150, comboCount: 3 };
 const CATS = [
   { id: "arabes", name: "Árabes", desc: "Oud, ámbar y especias", h: 38 },
   { id: "disenador", name: "Diseñador", desc: "Clásicos de uso diario", h: 200 },
