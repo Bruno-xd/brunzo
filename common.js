@@ -88,7 +88,11 @@ document.addEventListener("click", (e) => {
 $("#scrim").addEventListener("click", () => openCart(false));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") openCart(false); });
 
-/* Imágenes: todas van en la carpeta img/. Si falta un archivo se muestra el dibujo de respaldo */
+/* Imágenes: cada perfume va en la subcarpeta de su familia dentro de img/, y lo demás de la página en img/comun/.
+   Si cambias el nombre de una carpeta, cámbialo aquí. Si falta un archivo se muestra el dibujo de respaldo */
+const IMG_DIR = { arabes: "arabe", disenador: "disenador", nicho: "nicho", exclusivos: "exclusivo" };
+const imgDirOf = (p) => IMG_DIR[p.cat] || "";
+const imgPath = (d, n, ext) => "img/" + (d ? d + "/" : "") + n + "." + ext;
 const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const PRODUCT_EXT = "jpg,png,webp,jpeg";
@@ -98,16 +102,16 @@ const FALLBACK = {
   promo: () => bottle(345) + bottle(260)
 };
 function productImg(p) {
-  const n = slug(p.name);
-  return `<img src="img/${n}.jpg" alt="${escHtml(p.name)}" data-n="${n}" data-x="${PRODUCT_EXT}" data-i="0" data-fb="bottle" data-h="${p.h}" loading="lazy">`;
+  const n = slug(p.name), d = imgDirOf(p);
+  return `<img src="${imgPath(d, n, "jpg")}" alt="${escHtml(p.name)}" data-n="${n}" data-d="${d}" data-x="${PRODUCT_EXT}" data-i="0" data-fb="bottle" data-h="${p.h}" loading="lazy">`;
 }
 function thumbImg(p) {
-  const n = slug(p.name);
-  return `<img class="th" src="img/${n}.jpg" alt="" data-n="${n}" data-x="${PRODUCT_EXT}" data-i="0" data-fb="thumb" data-h="${p.h}" loading="lazy">`;
+  const n = slug(p.name), d = imgDirOf(p);
+  return `<img class="th" src="${imgPath(d, n, "jpg")}" alt="" data-n="${n}" data-d="${d}" data-x="${PRODUCT_EXT}" data-i="0" data-fb="thumb" data-h="${p.h}" loading="lazy">`;
 }
 function imgNext(el) {
   const xs = el.dataset.x.split(","); const i = +el.dataset.i + 1;
-  if (i < xs.length) { el.dataset.i = i; el.src = "img/" + el.dataset.n + "." + xs[i]; return; }
+  if (i < xs.length) { el.dataset.i = i; el.src = imgPath(el.dataset.d, el.dataset.n, xs[i]); return; }
   const k = el.dataset.fb;
   el.outerHTML = k === "bottle" ? bottle(+el.dataset.h) : k === "thumb" ? `<i style="--h:${el.dataset.h}"></i>` : (FALLBACK[k] ? FALLBACK[k]() : "");
 }

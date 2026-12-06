@@ -1,19 +1,14 @@
-/* Página principal: decants y combos. Depende de data.js y common.js */
+/* Página principal: decants. Depende de data.js y common.js */
 const PAGE = "home";
-/* Precio del combo (3 decants de 5 ml) según la familia */
-const COMBOS = { arabes: 55, disenador: 69, nicho: 99 };
-
 let filter = "all";
 let avail = "all";
-let comboCat = "arabes";
 
 function renderStatic() {
-  $("#heroArt").innerHTML = `<img src="img/hero.jpg" alt="" data-n="hero" data-x="jpg,png,webp,jpeg" data-i="0" data-fb="hero">`;
-  $("#promoArt").innerHTML = `<img src="img/promo-frascos.jpg" alt="" data-n="promo-frascos" data-x="jpg,png,webp,jpeg" data-i="0" data-fb="promo">`;
+  $("#heroArt").innerHTML = `<img src="img/comun/hero.jpg" alt="" data-n="hero" data-d="comun" data-x="jpg,png,webp,jpeg" data-i="0" data-fb="hero">`;
+  $("#promoArt").innerHTML = `<img src="img/comun/promo-frascos.jpg" alt="" data-n="promo-frascos" data-d="comun" data-x="jpg,png,webp,jpeg" data-i="0" data-fb="promo">`;
   $("#cats").innerHTML = CATS.map((c) => `<button class="cat" style="--h:${c.h}" data-cat="${c.id}"><i></i><div><strong>${c.name}</strong><br><span>${c.desc}</span></div></button>`).join("");
   const chips = [{ id: "all", name: "Todos" }, ...CATS];
   $("#chips").innerHTML = chips.map((c) => `<button class="chip" data-chip="${c.id}" aria-pressed="${c.id === filter}">${c.name}</button>`).join("");
-  renderCombo();
 }
 
 function renderGrid() {
@@ -46,24 +41,6 @@ function renderGrid() {
   document.querySelectorAll("#chips .chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.chip === filter));
 }
 
-function renderCombo() {
-  const avl = (id) => PRODUCTS.filter((p) => p.cat === id && decantInStock(p));
-  $("#comboTabs").innerHTML = Object.keys(COMBOS).filter((id) => avl(id).length >= CONFIG.comboCount).map((id) => `<button class="tab" data-combo="${id}" aria-pressed="${id === comboCat}">${catName(id)}<small>${money(COMBOS[id])}</small></button>`).join("");
-  const opts = avl(comboCat).map((p) => `<option value="${p.id}">${p.name}</option>`).join("");
-  const n = avl(comboCat).length;
-  for (let i = 0; i < CONFIG.comboCount; i++) { const s = $("#slot" + i); s.innerHTML = opts; s.selectedIndex = i % n; }
-  updateCombo();
-}
-
-function updateCombo() {
-  const price = COMBOS[comboCat];
-  const ids = [];
-  for (let i = 0; i < CONFIG.comboCount; i++) ids.push(+$("#slot" + i).value);
-  const old = ids.reduce((s, id) => s + PRODUCTS.find((p) => p.id === id).p5, 0);
-  $("#comboPrice").textContent = money(price);
-  $("#comboOld").textContent = old > price ? money(old) : "";
-}
-
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button, a");
   if (!t) return;
@@ -82,16 +59,8 @@ document.addEventListener("click", (e) => {
     toast(p.name + " agregado");
     return;
   }
-  if (t.dataset.combo) { comboCat = t.dataset.combo; renderCombo(); return; }
-  if (t.id === "addCombo") {
-    const ids = []; for (let i = 0; i < CONFIG.comboCount; i++) ids.push(+$("#slot" + i).value);
-    const names = ids.map((id) => PRODUCTS.find((p) => p.id === id).name);
-    addItem({ key: "combo-" + comboCat + "-" + ids.slice().sort().join("-"), name: "Combo " + catName(comboCat) + " (" + CONFIG.comboCount + " decants)", detail: names.join(", ") + " · 5 ml c/u", price: COMBOS[comboCat] });
-    toast("Combo agregado");
-  }
 });
 document.addEventListener("change", (e) => {
-  if (e.target.matches(".slots select")) updateCombo();
   if (e.target.id === "dAvail") { avail = e.target.value; renderGrid(); }
 });
 

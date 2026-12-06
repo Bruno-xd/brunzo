@@ -1,5 +1,12 @@
 LISTA DE IMÁGENES - Brünzo
-Carpeta: img/  (junto a index.html). Nombres en minúscula, sin espacios ni tildes.
+Carpeta principal: img/  (junto a index.html), con estas subcarpetas:
+  img/arabe/        perfumes árabes
+  img/diseñador/    perfumes de diseñador
+  img/nicho/        perfumes de nicho
+  img/exclusivo/    perfumes exclusivos
+  img/comun/        todo lo de la página que no es un perfume (logo, favicon, hero, promo-frascos)
+Cada perfume va en la carpeta de su familia principal. Nombres de archivo en minúscula, sin espacios ni tildes.
+Si prefieres otros nombres de carpeta (por ejemplo "disenador" sin la ñ), se cambian en una sola línea: IMG_DIR en common.js.
 Formatos aceptados: .jpg, .png, .webp, .jpeg (el logo también .svg).
 
 MEDIDAS RECOMENDADAS (píxeles, ancho x alto)
@@ -12,7 +19,7 @@ perfumes        1000 x 1000, CUADRADA, fondo blanco, JPG o WEBP de menos de 200 
                 El buscador usa el mismo archivo del perfume; no necesitas otra imagen.
 Si una foto no es cuadrada no se recorta: se ve completa y sobran bordes blancos.
 
-== GENERALES ==
+== GENERALES (carpeta img/comun/) ==
 logo            Logo del encabezado (altura de 34 px, fondo transparente si es posible)
 favicon.png     Ícono de la pestaña del navegador (cuadrado, 64x64 o más)
 hero            Imagen grande del inicio (opcional; si falta se dibujan frascos)
@@ -20,7 +27,7 @@ promo-frascos   Imagen del bloque "Frascos completos" del inicio (opcional)
 
 == PERFUMES (una imagen por perfume; sirve para el decant y el frasco) ==
 
--- ÁRABES --
+-- ÁRABES (carpeta img/arabe/) --
 liquid-brun                                 Liquid Brun
 vulcan-feu                                  Vulcan Feu
 veneno                                      Veneno
@@ -49,8 +56,12 @@ club-de-nuit-blue-iconic                    Club de Nuit Blue Iconic
 club-de-nuit-intense-parfum                 Club De Nuit Intense Parfum
 arabian-sky-edp                             Arabian Sky EDP
 his-confesion-edp                           His Confesion EDP
+infini-oud-edp                              Infini Oud EDP
+infini-musk-edp                             Infini Musk EDP
+bharara-king-edp                            Bharara King EDP
+amber-oud-aqua-dubai-extrait-de-parfum      Amber Oud Aqua Dubai Extrait de Parfum
 
--- DISEÑADOR --
+-- DISEÑADOR (carpeta img/diseñador/) --
 sauvage-dior-edp                            Sauvage Dior EDP
 myslf-edp-yves-saint-laurent                MYSLF EDP Yves Saint Laurent
 acqua-di-gio-profondo-edp                   Acqua di Giò Profondo EDP
@@ -95,8 +106,9 @@ scandal-absolu-parfum                       Scandal Absolu Parfum
 polo-67-edp                                 Polo 67 EDP
 212-vip-black-edp                           212 Vip Black EDP
 phantom-parfum                              Phantom Parfum
+jpg-le-male-edt-200ml                       JPG Le Male EDT 200ml
 
--- NICHO --
+-- NICHO (carpeta img/nicho/) --
 erba-pura-edp                               Erba Pura EDP
 althair-parfums-de-marly                    Althaïr Parfums de Marly
 percival-parfums-de-marly                   Percival Parfums de Marly
@@ -108,11 +120,12 @@ arabians-tonka-edp                          Arabians Tonka EDP
 sospiro-vibrato-edp                         Sospiro Vibrato EDP
 summer-hammer-extrait-de-parfum             Summer Hammer Extrait de Parfum
 
--- EXCLUSIVOS --
+-- EXCLUSIVOS (carpeta img/exclusivo/) --
 louis-vuitton-imagination                   Louis Vuitton Imagination
 louis-vuitton-pacific-chill                 Louis Vuitton Pacific Chill
 creed-aventus-edp                           Creed Aventus EDP
 sauvage-dior-extrait                        Sauvage Dior Extrait
 
 -- DAMAS --
-(Kenzo Flower EDP usa la misma imagen: kenzo-flower-edp)
+No tiene carpeta propia. Kenzo Flower EDP y Gucci Bloom EDP están en la carpeta img/diseñador/ (kenzo-flower-edp, gucci-bloom-edp)
+y Yara Tous Edp Women y Yara EDP en img/arabe/ (yara-tous-edp-women, yara-edp). Se ven también al filtrar por Damas.
