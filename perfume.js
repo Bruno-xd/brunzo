@@ -18,6 +18,7 @@ function chips(arr) { return arr.map((x) => `<li>${esc(x)}</li>`).join(""); }
 function render() {
   const main = $("#detail");
   if (!base) {
+    const nr = document.createElement("meta"); nr.name = "robots"; nr.content = "noindex"; document.head.appendChild(nr);
     main.innerHTML = `<div class="page-head"><h1>No encontramos este perfume</h1><p class="lead">Puede que ya no esté disponible. Mira el <a href="index.html#catalogo">catálogo de decants</a> o los <a href="frascos.html">frascos completos</a>.</p></div>`;
     return;
   }
@@ -92,6 +93,24 @@ function render() {
       </div>
     </div>
     ${pending}${notes}${occasions}${ficha}${hasInfo ? `<p class="disclaimer">Información referencial tomada de fuentes públicas. Las notas, la duración y la proyección pueden variar según la piel y el clima.</p>` : ""}${related}`;
+  /* SEO: descripción y datos estructurados de esta página (los lee Google) */
+  const kind = isDec ? "Decant de 3, 5 y 10 ml" : "Frasco completo de " + full.ml + " ml";
+  let lead = pick("desc") ? String(pick("desc")).split(". ").slice(0, 2).join(". ") : "Perfume de la familia " + (catName(base.cat) || "");
+  if (lead && !/[.!?]$/.test(lead)) lead += ".";
+  let metaDesc = (kind + " de " + base.name + ". " + lead + " Envíos a todo el Perú.").replace(/\s+/g, " ").trim();
+  if (metaDesc.length > 158) metaDesc = metaDesc.slice(0, 155).replace(/\s+\S*$/, "") + "...";
+  const setMeta = (attr, key, val) => { let m = document.querySelector("meta[" + attr + "=\"" + key + "\"]"); if (!m) { m = document.createElement("meta"); m.setAttribute(attr, key); document.head.appendChild(m); } m.content = val; };
+  const pageImg = CONFIG.site + "/" + imgFirst(imgKeyOf(base), slug(base.name), "jpg");
+  setMeta("name", "description", metaDesc); setMeta("property", "og:title", document.title); setMeta("property", "og:description", metaDesc);
+  setMeta("property", "og:url", CONFIG.site + location.pathname + "?id=" + encodeURIComponent(rawId)); setMeta("property", "og:image", pageImg);
+  const avail = (status ? "https://schema.org/InStock" : "https://schema.org/OutOfStock");
+  const offers = isDec ? { "@type": "AggregateOffer", priceCurrency: "PEN", lowPrice: dec.p3, highPrice: dec.p10, offerCount: 3, availability: avail }
+    : full.price > 0 ? { "@type": "Offer", priceCurrency: "PEN", price: full.price, availability: avail } : null;
+  if (offers) {
+    const ld = document.createElement("script"); ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: base.name + (isDec ? " (decant)" : " (frasco completo)"), image: [pageImg], description: metaDesc, category: catName(base.cat), offers });
+    document.head.appendChild(ld);
+  }
   const ask = $("#waAsk");
   if (ask) ask.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quiero saber más sobre " + base.name)}`;
 }

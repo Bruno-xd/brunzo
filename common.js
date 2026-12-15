@@ -1,5 +1,5 @@
 /* Compartido por todas las páginas. Edita aquí los datos del negocio */
-const CONFIG = { brand: "Brünzo", whatsapp: "51997835443", freeFrom: 150, comboCount: 3 };
+const CONFIG = { brand: "Brünzo", site: "https://brunzoparfums.com", whatsapp: "51997835443", freeFrom: 150, comboCount: 3 };
 const CATS = [
   { id: "arabes", name: "Árabes", desc: "Oud, ámbar y especias", h: 38 },
   { id: "disenador", name: "Diseñador", desc: "Clásicos de uso diario", h: 200 },
@@ -90,11 +90,18 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") openCart(f
 
 /* Imágenes: cada perfume va en la subcarpeta de su familia dentro de img/, y lo demás de la página en img/comun/.
    Si cambias el nombre de una carpeta, cámbialo aquí. Si falta un archivo se muestra el dibujo de respaldo */
-const IMG_DIR = { arabes: "arabe", disenador: "disenador", nicho: "nicho", exclusivos: "exclusivo" };
-const imgDirOf = (p) => IMG_DIR[p.cat] || "";
+const DIRS = { arabes: ["arabe"], disenador: ["disenador"], nicho: ["nicho"], exclusivos: ["exclusivo"], comun: ["comun"] };
+const imgKeyOf = (p) => (DIRS[p.cat] ? p.cat : "");
 const imgPath = (d, n, ext) => "img/" + (d ? d + "/" : "") + n + "." + ext;
-const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const imgFirst = (key, n, ext) => imgPath((DIRS[key] || [""])[0], n, ext);
+/* Rutas que se prueban: su carpeta con cada extensión (jpg, png, webp, jpeg) */
+function imgCandidates(key, n, xs) {
+  const out = [];
+  (DIRS[key] || [""]).forEach((d) => xs.forEach((x) => out.push(imgPath(d, n, x))));
+  return out;
+}
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const PRODUCT_EXT = "jpg,png,webp,jpeg";
 const FALLBACK = {
   logo: () => `<span class="logo-txt">${escHtml(CONFIG.brand)}<span>.</span></span>`,
@@ -102,16 +109,16 @@ const FALLBACK = {
   promo: () => bottle(345) + bottle(260)
 };
 function productImg(p) {
-  const n = slug(p.name), d = imgDirOf(p);
-  return `<img src="${imgPath(d, n, "jpg")}" alt="${escHtml(p.name)}" data-n="${n}" data-d="${d}" data-x="${PRODUCT_EXT}" data-i="0" data-fb="bottle" data-h="${p.h}" loading="lazy">`;
+  const n = slug(p.name), d = imgKeyOf(p);
+  return `<img src="${imgFirst(d, n, "jpg")}" alt="${escHtml(p.name)}" data-n="${n}" data-d="${d}" data-x="${PRODUCT_EXT}" data-i="0" data-fb="bottle" data-h="${p.h}" loading="lazy">`;
 }
 function thumbImg(p) {
-  const n = slug(p.name), d = imgDirOf(p);
-  return `<img class="th" src="${imgPath(d, n, "jpg")}" alt="" data-n="${n}" data-d="${d}" data-x="${PRODUCT_EXT}" data-i="0" data-fb="thumb" data-h="${p.h}" loading="lazy">`;
+  const n = slug(p.name), d = imgKeyOf(p);
+  return `<img class="th" src="${imgFirst(d, n, "jpg")}" alt="" data-n="${n}" data-d="${d}" data-x="${PRODUCT_EXT}" data-i="0" data-fb="thumb" data-h="${p.h}" loading="lazy">`;
 }
 function imgNext(el) {
-  const xs = el.dataset.x.split(","); const i = +el.dataset.i + 1;
-  if (i < xs.length) { el.dataset.i = i; el.src = imgPath(el.dataset.d, el.dataset.n, xs[i]); return; }
+  const list = imgCandidates(el.dataset.d || "", el.dataset.n, el.dataset.x.split(",")); const i = +el.dataset.i + 1;
+  if (i < list.length) { el.dataset.i = i; el.src = list[i]; return; }
   const k = el.dataset.fb;
   el.outerHTML = k === "bottle" ? bottle(+el.dataset.h) : k === "thumb" ? `<i style="--h:${el.dataset.h}"></i>` : (FALLBACK[k] ? FALLBACK[k]() : "");
 }
@@ -186,5 +193,18 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeResults(); });
 
 $("#freeFrom").textContent = CONFIG.freeFrom;
-$("#waShow").textContent = CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/, "+$1 $2 $3 $4");
+$("#waShow").innerHTML = `<a href="${waUrl("Hola, quiero hacer una consulta")}" target="_blank" rel="noopener">${CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/, "+$1 $2 $3 $4")}</a>`;
 renderCart();
+
+/* SEO: dirección canónica de cada página (siempre con el dominio principal, CONFIG.site). Evita duplicados como /index.html y /, www y sin www, o direcciones con parámetros extra */
+(function () {
+  if (location.protocol === "file:") return;
+  let url = CONFIG.site + location.pathname.replace(/index\.html$/, "");
+  if (/\/perfume(\.html)?$/.test(location.pathname)) {
+    const id = new URLSearchParams(location.search).get("id");
+    if (id) url += "?id=" + encodeURIComponent(id);
+  }
+  let l = document.querySelector("link[rel=canonical]");
+  if (!l) { l = document.createElement("link"); l.rel = "canonical"; document.head.appendChild(l); }
+  l.href = url;
+})();

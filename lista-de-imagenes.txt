@@ -1,18 +1,19 @@
 LISTA DE IMÁGENES - Brünzo
 Carpeta principal: img/  (junto a index.html), con estas subcarpetas:
   img/arabe/        perfumes árabes
-  img/diseñador/    perfumes de diseñador
+  img/disenador/    perfumes de diseñador
   img/nicho/        perfumes de nicho
   img/exclusivo/    perfumes exclusivos
   img/comun/        todo lo de la página que no es un perfume (logo, favicon, hero, promo-frascos)
 Cada perfume va en la carpeta de su familia principal. Nombres de archivo en minúscula, sin espacios ni tildes.
-Si prefieres otros nombres de carpeta (por ejemplo "disenador" sin la ñ), se cambian en una sola línea: IMG_DIR en common.js.
+Si cambias el nombre de alguna carpeta, se ajusta en una sola línea: DIRS en common.js.
 Formatos aceptados: .jpg, .png, .webp, .jpeg (el logo también .svg).
 
 MEDIDAS RECOMENDADAS (píxeles, ancho x alto)
 logo            ancho libre x 100 de alto (ej. 400x100). PNG transparente. En la página se ve a 34 px de alto.
 favicon.png     128 x 128, cuadrado.
 hero            1000 x 880. Se ve a unos 500 x 440 y se recorta un poco en los bordes si la proporción es otra.
+og.jpg          1200 x 630, JPG. Opcional: es la imagen que se ve al compartir el enlace de la tienda por WhatsApp, Facebook, etc.
 promo-frascos   800 x 340, PNG con fondo transparente. Se ve a unos 400 x 170 sobre el bloque dorado.
 perfumes        1000 x 1000, CUADRADA, fondo blanco, JPG o WEBP de menos de 200 KB.
                 Se ve a unos 240 x 240 en el catalogo, 435 x 435 en el detalle y 44 x 44 en el buscador.
@@ -24,6 +25,7 @@ logo            Logo del encabezado (altura de 34 px, fondo transparente si es p
 favicon.png     Ícono de la pestaña del navegador (cuadrado, 64x64 o más)
 hero            Imagen grande del inicio (opcional; si falta se dibujan frascos)
 promo-frascos   Imagen del bloque "Frascos completos" del inicio (opcional)
+og.jpg          Imagen para compartir el enlace en redes y WhatsApp (opcional, 1200x630)
 
 == PERFUMES (una imagen por perfume; sirve para el decant y el frasco) ==
 
@@ -61,7 +63,7 @@ infini-musk-edp                             Infini Musk EDP
 bharara-king-edp                            Bharara King EDP
 amber-oud-aqua-dubai-extrait-de-parfum      Amber Oud Aqua Dubai Extrait de Parfum
 
--- DISEÑADOR (carpeta img/diseñador/) --
+-- DISEÑADOR (carpeta img/disenador/) --
 sauvage-dior-edp                            Sauvage Dior EDP
 myslf-edp-yves-saint-laurent                MYSLF EDP Yves Saint Laurent
 acqua-di-gio-profondo-edp                   Acqua di Giò Profondo EDP
@@ -127,5 +129,5 @@ creed-aventus-edp                           Creed Aventus EDP
 sauvage-dior-extrait                        Sauvage Dior Extrait
 
 -- DAMAS --
-No tiene carpeta propia. Kenzo Flower EDP y Gucci Bloom EDP están en la carpeta img/diseñador/ (kenzo-flower-edp, gucci-bloom-edp)
+No tiene carpeta propia. Kenzo Flower EDP y Gucci Bloom EDP están en la carpeta img/disenador/ (kenzo-flower-edp, gucci-bloom-edp)
 y Yara Tous Edp Women y Yara EDP en img/arabe/ (yara-tous-edp-women, yara-edp). Se ven también al filtrar por Damas.
